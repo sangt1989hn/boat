@@ -1,0 +1,6 @@
+{
+  "name": "Giang Boat",
+  "description": "Cho thuê du thuyền, ca nô và nhà nổi hạng sang tại các vịnh biển Việt Nam",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

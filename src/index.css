@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ---- Design System Variables & Core Theme Presets ---- */
+:root {
+  --ink: #0C1E27;          /* deepest text / dark sections */
+  --ink-soft: #26414b;     /* secondary text on light */
+  --ink-mute: #5d7178;     /* muted captions */
+  --paper: #F7F2E9;        /* warm page background */
+  --paper-2: #FBF8F1;      /* card / raised surface */
+  --sand: #EBE2D1;         /* subtle band */
+  --line: rgba(12, 30, 39, 0.14);
+  --line-soft: rgba(12, 30, 39, 0.08);
+  --accent: #B68A4E;       /* brass accent */
+  --accent-deep: #8f6a37;
+  --accent-ink: #0C1E27;   /* text on accent */
+  --on-dark: #F4EEE2;      /* text on dark background sections */
+  --on-dark-mute: rgba(244, 238, 226, 0.62);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Manrope', system-ui, sans-serif;
+
+  --maxw: 1240px;
+  --gut: clamp(20px, 5vw, 72px);
+  --radius: 4px;           /* luxury = restrained corners */
+  --shadow: 0 1px 2px rgba(12, 30, 39, 0.05), 0 18px 40px -24px rgba(12, 30, 39, 0.28);
+  --shadow-lg: 0 30px 70px -40px rgba(12, 30, 39, 0.5);
+}
+
+/* Ocean & Sand Theme */
+[data-theme="ocean"] {
+  --ink: #0F343A;
+  --ink-soft: #2c4d52;
+  --ink-mute: #5e7a7e;
+  --paper: #F4F0E7;
+  --paper-2: #FAF7EF;
+  --sand: #E7DECF;
+  --line: rgba(15, 52, 58, 0.14);
+  --line-soft: rgba(15, 52, 58, 0.08);
+  --accent: #C9784A;
+  --accent-deep: #a85d33;
+  --accent-ink: #1b0f08;
+  --on-dark: #F1ECE0;
+  --on-dark-mute: rgba(241, 236, 224, 0.62);
+}
+
+/* Slate & Sky Theme */
+[data-theme="slate"] {
+  --ink: #1A2A33;
+  --ink-soft: #33474f;
+  --ink-mute: #607079;
+  --paper: #F1F3F3;
+  --paper-2: #FAFBFB;
+  --sand: #E2E7E8;
+  --line: rgba(26, 42, 51, 0.14);
+  --line-soft: rgba(26, 42, 51, 0.07);
+  --accent: #3E7CA8;
+  --accent-deep: #2f6086;
+  --accent-ink: #ffffff;
+  --on-dark: #EAF0F2;
+  --on-dark-mute: rgba(234, 240, 242, 0.6);
+}
+
+/* Noir & Champagne Theme */
+[data-theme="noir"] {
+  --ink: #15140F;
+  --ink-soft: #3a382f;
+  --ink-mute: #6b6857;
+  --paper: #EFE9DD;
+  --paper-2: #F6F1E8;
+  --sand: #E2DACB;
+  --line: rgba(21, 20, 15, 0.15);
+  --line-soft: rgba(21, 20, 15, 0.08);
+  --accent: #C2A35A;
+  --accent-deep: #9a7f3f;
+  --accent-ink: #15140F;
+  --on-dark: #F1EAD9;
+  --on-dark-mute: rgba(241, 234, 217, 0.6);
+}
+
+/* Typography Preset Toggles */
+[data-font="marcellus"] {
+  --font-display: 'Marcellus', Georgia, serif;
+}
+
+/* ---- Core Styling and Layouts using Variables ---- */
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  line-height: 1.65;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Typography styles */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.h-hero {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.title-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.title-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.title-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.lede {
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+/* Luxury kicker lines */
+.kicker {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: var(--accent);
+  display: inline-block;
+}
+
+.kicker.center::before {
+  display: none;
+}
+
+.serif-i {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Premium Buttons */
+.btn {
+  --bg: var(--accent);
+  --fg: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(12, 30, 39, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn.ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.ghost:hover {
+  border-color: var(--ink);
+  background-color: rgba(12, 30, 39, 0.02);
+}
+
+.btn.solid-ink {
+  --bg: var(--ink);
+  --fg: var(--on-dark);
+}
+
+.btn.solid-ink:hover {
+  background-color: var(--ink-soft);
+}
+
+.btn.lg {
+  padding: 16px 32px;
+  font-size: 14.5px;
+}
+
+.btn.sm {
+  padding: 9px 16px;
+  font-size: 12.5px;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--accent-deep);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: all 0.2s ease;
+}
+
+.link-arrow:hover {
+  border-color: var(--accent);
+  gap: 0.8em;
+}
+
+/* Navigation System Styles */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px clamp(16px, 5vw, 72px);
+  transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.nav.solid {
+  background-color: rgba(247, 242, 233, 0.88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line-soft);
+  padding-block: 12px;
+}
+
+/* Theme overrides for solid nav background based on selected palette */
+[data-theme="ocean"] .nav.solid { background-color: rgba(244, 240, 231, 0.88); }
+[data-theme="slate"] .nav.solid { background-color: rgba(241, 243, 243, 0.88); }
+[data-theme="noir"] .nav.solid { background-color: rgba(239, 233, 221, 0.88); }
+
+/* Language controls */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  padding: 4px;
+  opacity: 0.85;
+}
+
+.lang-toggle button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 11px;
+  transition: all 0.22s ease;
+}
+
+/* ---- Floating Contact FAB ---- */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.fab a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--ink);
+  color: var(--on-dark);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  position: relative;
+}
+
+.fab a.call {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.fab a:hover {
+  transform: scale(1.08);
+}
+
+.fab a .lbl {
+  position: absolute;
+  right: 60px;
+  white-space: nowrap;
+  background-color: var(--ink);
+  color: var(--on-dark);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: all 0.2s ease;
+}
+
+.fab a:hover .lbl {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Design Studio controls panel ---- */
+.gb-tweaks {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 45;
+}
+
+.gb-tw-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background-color: var(--ink);
+  color: var(--on-dark);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.25s ease;
+}
+
+.gb-tw-fab:hover {
+  transform: rotate(45deg) scale(1.05);
+}
+
+.gb-tw-body {
+  position: absolute;
+  left: 0;
+  bottom: 58px;
+  width: 290px;
+  background-color: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-soft);
+}

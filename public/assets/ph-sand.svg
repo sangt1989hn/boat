@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5EEE0"/>
+      <stop offset="60%" stop-color="#FCFAF5"/>
+      <stop offset="100%" stop-color="#EBE2D1"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#sandGrad)"/>
+  
+  <!-- Coastal sand flow contours -->
+  <path d="M -50 320 C 180 280, 290 420, 520 370 C 750 320, 820 460, 950 410" stroke="#C9A878" stroke-width="1.2" fill="none" opacity="0.35"/>
+  <path d="M -50 390 C 120 350, 250 500, 480 430 C 710 360, 780 520, 950 470" stroke="#C9A878" stroke-width="0.8" fill="none" opacity="0.25" stroke-dasharray="4,2"/>
+  <path d="M -50 460 C 220 410, 320 560, 550 510 C 780 460, 850 590, 980 550" stroke="#B68A4E" stroke-width="1.5" fill="none" opacity="0.32"/>
+
+  <!-- Conceptual floating elements -->
+  <g transform="translate(560, 320)" opacity="0.15">
+    <circle cx="40" cy="40" r="15" stroke="#B68A4E" stroke-width="1" fill="none"/>
+    <circle cx="120" cy="40" r="15" stroke="#B68A4E" stroke-width="1" fill="none"/>
+    <line x1="55" y1="40" x2="105" y2="40" stroke="#B68A4E" stroke-width="1.2"/>
+  </g>
+
+  <!-- Minimalist B2B Branding text -->
+  <text x="60" y="80" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="24" fill="#B68A4E" letter-spacing="3" opacity="0.7">GIANG MARINE</text>
+  <text x="60" y="105" font-family="'Manrope', sans-serif" font-weight="600" font-size="9" fill="#0C1E27" letter-spacing="4" opacity="0.4">SHORELINE PROTECTION</text>
+</svg>

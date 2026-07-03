@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3EFF3"/>
+      <stop offset="60%" stop-color="#F6F3EB"/>
+      <stop offset="100%" stop-color="#FDFCF9"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Sunlit clean airy background -->
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+  
+  <!-- Elegant abstract alphabetical/mathematical contours (depth contours) -->
+  <path d="M -100 240 C 150 200, 250 360, 450 310 C 650 260, 750 370, 920 330" stroke="#B68A4E" stroke-width="1.2" fill="none" opacity="0.3"/>
+  <path d="M -100 290 C 100 250, 200 410, 400 350 C 600 290, 700 440, 970 380" stroke="#B68A4E" stroke-width="0.8" fill="none" opacity="0.22" stroke-dasharray="4,4"/>
+  <path d="M -50 350 C 120 310, 280 460, 480 410 C 680 360, 780 490, 970 440" stroke="#B68A4E" stroke-width="1.6" fill="none" opacity="0.32"/>
+  <path d="M -50 410 C 180 370, 320 520, 520 460 C 720 400, 820 560, 970 510" stroke="#4686A8" stroke-width="1.2" fill="none" opacity="0.25"/>
+  <path d="M -50 480 C 200 440, 350 580, 580 530 C 810 480, 890 620, 1020 570" stroke="#4686A8" stroke-width="0.8" fill="none" opacity="0.18" stroke-dasharray="6,3"/>
+
+  <!-- Clean Floating modular grid representation (isometric floating dock layout) -->
+  <g transform="translate(480, 220)" opacity="0.25">
+    <polygon points="120,40 240,100 120,160 0,100" stroke="#B68A4E" stroke-width="1.2" fill="none"/>
+    <polygon points="120,80 240,140 120,200 0,140" stroke="#B68A4E" stroke-width="1" fill="none"/>
+    <line x1="0" y1="100" x2="0" y2="140" stroke="#B68A4E" stroke-width="1.2"/>
+    <line x1="120" y1="160" x2="120" y2="200" stroke="#B68A4E" stroke-width="1.2"/>
+    <line x1="240" y1="100" x2="240" y2="140" stroke="#B68A4E" stroke-width="1.2"/>
+    
+    <!-- Connectors -->
+    <line x1="60" y1="70" x2="180" y2="130" stroke="#B68A4E" stroke-width="0.8"/>
+    <line x1="180" y1="70" x2="60" y2="130" stroke="#B68A4E" stroke-width="0.8"/>
+  </g>
+
+  <!-- Minimalist B2B Branding text -->
+  <text x="60" y="80" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="24" fill="#B68A4E" letter-spacing="3" opacity="0.7">GIANG MARINE</text>
+  <text x="60" y="105" font-family="'Manrope', sans-serif" font-weight="600" font-size="9" fill="#0C1E27" letter-spacing="4" opacity="0.45">DURABLE FLOATING SYSTEMS</text>
+</svg>

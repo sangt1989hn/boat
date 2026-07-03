@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EAF1F2"/>
+      <stop offset="60%" stop-color="#F2F6F6"/>
+      <stop offset="100%" stop-color="#FDFDFD"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Light mist background -->
+  <rect width="800" height="600" fill="url(#mistGrad)"/>
+  
+  <!-- Engineering contour curves -->
+  <path d="M -50 280 Q 200 180 450 300 T 950 320" stroke="#7BA098" stroke-width="1.2" fill="none" opacity="0.32"/>
+  <path d="M -55 360 L 150 260 Q 350 380 550 310 T 950 380" stroke="#7BA098" stroke-width="0.8" fill="none" opacity="0.25" stroke-dasharray="2,2"/>
+  <path d="M -50 430 Q 250 330 550 450 T 950 410" stroke="#587E76" stroke-width="1.5" fill="none" opacity="0.35"/>
+
+  <!-- Semi-visible structural floating grids -->
+  <g transform="translate(180, 240)" opacity="0.2">
+    <polygon points="100,20 200,60 100,100 0,60" stroke="#587E76" stroke-width="1.2" fill="none"/>
+    <line x1="0" y1="60" x2="0" y2="85" stroke="#587E76" stroke-width="1.2"/>
+    <line x1="100" y1="100" x2="100" y2="125" stroke="#587E76" stroke-width="1.2"/>
+    <line x1="200" y1="60" x2="200" y2="85" stroke="#587E76" stroke-width="1.2"/>
+    <polygon points="100,45 200,85 100,125 0,85" stroke="#587E76" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- Minimalist B2B Branding text -->
+  <text x="60" y="80" font-family="'Cormorant Garamond', serif" font-weight="600" font-size="24" fill="#587E76" letter-spacing="3" opacity="0.7">GIANG MARINE</text>
+  <text x="60" y="105" font-family="'Manrope', sans-serif" font-weight="600" font-size="9" fill="#0C1E27" letter-spacing="4" opacity="0.4">ENVIRONMENTAL INTEGRITY</text>
+</svg>
